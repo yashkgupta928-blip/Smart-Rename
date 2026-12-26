@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smartrename"
+version = "0.5.0"
+description = "Bulk-rename music, movies, videos, photos and PDFs using what is inside them"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "mutagen>=1.45",
+    "Pillow>=9.2",
+    "guessit>=3.7",
+    "pypdf>=3.0",
+    "tkinterdnd2>=0.3",
+]
+
+[project.optional-dependencies]
+heic = ["pillow-heif"]
+
+[project.scripts]
+smartrename = "smartrename.cli:main"
+smartrename-gui = "smartrename.gui:main"
+smartrename-watch = "smartrename.watcher:main"
+
+[tool.setuptools]
+packages = ["smartrename"]
